@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>On-device AI deck</title>
+<style>
+@font-face { font-family: Geist; src: url('../../public/assets/Geist.woff2') format('woff2'); font-weight: 100 900 }
+@page { size: 1280px 720px; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { font-family: Geist, sans-serif; background: #fff; color: #111213 }
+section { width: 1280px; height: 720px; padding: 96px; display: flex; flex-direction: column; justify-content: center; gap: 32px; page-break-after: always; position: relative }
+section:nth-child(odd) { background: #f3f5f4 }
+.n { position: absolute; right: 64px; bottom: 48px; font-size: 20px; color: #6b6e6d }
+.k { font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: #00af92; font-weight: 500 }
+h1 { font-size: 72px; font-weight: 500; line-height: 1.1 }
+h2 { font-size: 56px; font-weight: 500 }
+p, li { font-size: 32px; line-height: 1.4; color: #2c2f2e }
+ul { padding-left: 40px; display: flex; flex-direction: column; gap: 16px }
+.big { font-size: 120px; font-weight: 500; color: #00af92 }
+</style></head><body>
+<section><span class="k">On-device AI</span><h1>Why your next AI app should run on the device</h1><p>Three reasons, and one honest limit</p><span class="n">1 / 4</span></section>
+<section><span class="k">Reason 1</span><h2>Private, and it works offline</h2><ul><li>Prompts and documents never leave the device</li><li>No server to trust with user data</li><li>Works on a plane or in a basement</li></ul><span class="n">2 / 4</span></section>
+<section><span class="k">Reasons 2 and 3</span><h2>Instant, and no bill per request</h2><ul><li>No network round trip: the answer starts at once</li><li>The user's own chip does the work</li><li>No API cost that grows with every user</li></ul><span class="n">3 / 4</span></section>
+<section><span class="k">The limit: memory</span><span class="big">14 GB &rarr; 4 GB</span><p>A 7 billion parameter model at 16 bits, then quantized to 4 bits. Models of 1 to 4 billion parameters run well on phones.</p><span class="n">4 / 4</span></section>
+</body></html>

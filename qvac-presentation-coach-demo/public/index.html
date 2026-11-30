@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation coach</title>
+<link rel="icon" href="assets/qvac-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/qvac-favicon.svg" alt="" width="24" height="24"><span>Presentation coach</span></div>
+  <ol class="steps" id="steps" aria-label="Steps">
+    <li data-step="topic"><span class="num">1</span>Topic</li>
+    <li data-step="present"><span class="num">2</span>Present</li>
+    <li data-step="qa"><span class="num">3</span>Q&amp;A</li>
+    <li data-step="feedback"><span class="num">4</span>Feedback</li>
+  </ol>
+  <button class="btn ghost small" id="history-btn" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-history"/></svg>History</button>
+</header>
+
+<main id="main">
+  <div class="banner" id="banner" role="alert" hidden><span id="banner-text"></span><button class="icon-btn" id="banner-close" type="button" aria-label="Close message"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+
+  <!-- 1. Topic: three short pages (topic, material, the call), one screen each, Back and Next -->
+  <section class="screen" id="s-topic" hidden>
+    <form class="wizard" id="topic-form" autocomplete="off" novalidate>
+      <ol class="wsteps" id="wsteps" aria-label="Setup">
+        <li><button type="button" data-w="0"><span class="num">1</span>Topic</button></li>
+        <li><button type="button" data-w="1"><span class="num">2</span>Material</button></li>
+        <li><button type="button" data-w="2"><span class="num">3</span>Call</button></li>
+      </ol>
+
+      <div class="wpage" data-w="0">
+        <div class="whead"><span class="eyebrow">Step 1 of 3</span><h1>What will you present?</h1></div>
+        <input class="big" id="topic" name="topic" maxlength="160" placeholder="How heat pumps heat a home" aria-label="Topic" required>
+        <div class="field" hidden>
+          <span class="label" id="l-lang">Language</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-lang" data-name="lang">
+            <button type="button" role="radio" data-v="en" aria-checked="true">English</button>
+            <button type="button" role="radio" data-v="fr" aria-checked="false">Français</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="l-mode">Format</span>
+          <div class="cards" role="radiogroup" aria-labelledby="l-mode" data-name="mode">
+            <button type="button" role="radio" data-v="present" aria-checked="true"><span class="ic"><svg aria-hidden="true"><use href="#i-present"/></svg></span><b>Talk + Q&amp;A</b><span class="sub">Present, then answer</span></button>
+            <button type="button" role="radio" data-v="talk" aria-checked="false"><span class="ic"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><b>Talk only</b><span class="sub">Present, get feedback</span></button>
+            <button type="button" role="radio" data-v="qa" aria-checked="false"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>Q&amp;A only</b><span class="sub">Answer questions</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="l-aud">Audience</span>
+          <div class="cards" role="radiogroup" aria-labelledby="l-aud" data-name="audience">
+            <button type="button" role="radio" data-v="novice" aria-checked="false"><span class="lvl" data-n="1"><i></i><i></i><i></i></span><b>Novice</b><span class="sub">New to the topic</span></button>
+            <button type="button" role="radio" data-v="intermediate" aria-checked="true"><span class="lvl" data-n="2"><i></i><i></i><i></i></span><b>Intermediate</b><span class="sub">Knows the basics</span></button>
+            <button type="button" role="radio" data-v="expert" aria-checked="false"><span class="lvl" data-n="3"><i></i><i></i><i></i></span><b>Expert</b><span class="sub">Knows it well</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wpage" data-w="1" hidden>
+        <div class="whead"><span class="eyebrow">Step 2 of 3, optional</span><h1>What should the coach read?</h1></div>
+        <div class="drops">
+          <div class="drop" id="drop-material">
+            <div class="drop-head">
+              <span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+              <div class="grow"><h2>Your material</h2><span class="sub">Slides, script or notes</span></div>
+              <div class="seg small" role="radiogroup" aria-label="How to add material" data-name="matin">
+                <button type="button" role="radio" data-v="files" aria-checked="true">Files</button>
+                <button type="button" role="radio" data-v="paste" aria-checked="false">Paste</button>
+              </div>
+            </div>
+            <div class="zone" id="zone-material">
+              <input id="file" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" multiple hidden>
+              <svg aria-hidden="true"><use href="#i-upload"/></svg>
+              <span>Drop PDF, txt or md</span>
+              <button class="btn secondary small" id="file-btn" type="button">Browse</button>
+              <span class="sub">A slide deck shows in the call</span>
+            </div>
+            <textarea id="notes" name="notes" placeholder="Paste your script or notes" aria-label="Notes" hidden></textarea>
+            <ul class="chips" id="files"></ul>
+          </div>
+          <div class="drop" id="drop-know">
+            <div class="drop-head">
+              <span class="ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+              <div class="grow"><h2>Coach references</h2><span class="sub">What the coach should know</span></div>
+              <select id="packs" aria-label="Saved references" hidden></select>
+            </div>
+            <div class="zone" id="zone-know">
+              <input id="kfile" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" multiple hidden>
+              <svg aria-hidden="true"><use href="#i-upload"/></svg>
+              <span>Reports, papers, guides</span>
+              <button class="btn secondary small" id="kfile-btn" type="button">Browse</button>
+              <span class="sub">Not your script</span>
+            </div>
+            <ul class="chips" id="kfiles"></ul>
+          </div>
+        </div>
+        <div class="webrow">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <div class="grow"><span class="t" id="l-web">Web research</span><span class="sub" id="h-web">Wikipedia only, and only the search words leave your machine</span></div>
+          <div class="seg" role="radiogroup" aria-labelledby="l-web" aria-describedby="h-web" data-name="web">
+            <button type="button" role="radio" data-v="on" aria-checked="true">On</button>
+            <button type="button" role="radio" data-v="off" aria-checked="false">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wpage" data-w="2" hidden>
+        <div class="whead"><span class="eyebrow">Step 3 of 3</span><h1>Set up the call</h1></div>
+        <div class="field">
+          <span class="label" id="l-coach">Coach</span>
+          <div class="faces" role="radiogroup" aria-labelledby="l-coach" data-name="coach">
+            <button type="button" role="radio" data-v="f" aria-checked="true"><span class="pic"><img src="assets/coach/f.jpg" alt=""><video muted loop playsinline preload="none" aria-hidden="true"></video></span><b>Woman</b></button>
+            <button type="button" role="radio" data-v="m" aria-checked="false"><span class="pic"><img src="assets/coach/m.jpg" alt=""><video muted loop playsinline preload="none" aria-hidden="true"></video></span><b>Man</b></button>
+            <button type="button" role="radio" data-v="dots" aria-checked="false"><span class="pic"><canvas aria-hidden="true"></canvas></span><b>Abstract</b></button>
+          </div>
+        </div>
+        <div class="tunes">
+          <div class="field" id="f-length">
+            <label for="len">Length</label>
+            <div class="stepper"><button class="icon-btn" type="button" data-inc="len:-0.5" aria-label="Shorter"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="len" type="number" min="0.5" max="60" step="0.5" value="2" inputmode="decimal"><span class="unit">min</span><button class="icon-btn" type="button" data-inc="len:0.5" aria-label="Longer"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          </div>
+          <div class="field" id="f-n">
+            <label for="nq">Questions</label>
+            <div class="stepper"><button class="icon-btn" type="button" data-inc="nq:-1" aria-label="Fewer questions"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="nq" type="number" min="1" max="20" step="1" value="5" inputmode="numeric"><span class="unit">of 20</span><button class="icon-btn" type="button" data-inc="nq:1" aria-label="More questions"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          </div>
+          <div class="field" id="f-brain" hidden>
+            <span class="label" id="l-brain">Brain</span>
+            <div class="seg" role="radiogroup" aria-labelledby="l-brain" data-name="brain" id="brain-seg">
+              <button type="button" role="radio" data-v="9b" aria-checked="true">Standard</button>
+              <button type="button" role="radio" data-v="35b" aria-checked="false">Deep</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wfoot">
+        <button class="btn ghost" id="w-back" type="button"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+        <span class="hint" id="study-hint"></span>
+        <button class="btn primary" id="w-next" type="submit">Next<svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <button class="btn primary" id="study-btn" type="submit" hidden>Study the topic</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 1b. Study progress and the brief -->
+  <section class="screen" id="s-study" hidden>
+    <div class="column stack-24">
+      <div class="stack-8">
+        <span class="eyebrow" id="study-eyebrow">Studying</span>
+        <h1 id="study-title"></h1>
+      </div>
+      <ol class="progress" id="study-progress"></ol>
+      <div class="stack-24" id="brief" hidden>
+        <div class="stack-8">
+          <h2>Brief</h2>
+          <p class="content" id="brief-summary" data-content></p>
+          <span class="tag" id="brief-source"></span>
+        </div>
+        <div class="stack-8">
+          <h2>Key points</h2>
+          <ol class="keypoints" id="brief-points"></ol>
+        </div>
+        <div class="stack-8" id="beyond-wrap" hidden>
+          <h2>Beyond your material</h2>
+          <ul class="beyond" id="beyond"></ul>
+        </div>
+        <div class="stack-8" id="web-wrap" hidden>
+          <h2>Web sources</h2>
+          <ul class="sources" id="sources"></ul>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="go-present" type="button">Start presenting</button>
+          <button class="btn secondary" id="brief-back" type="button">Change topic</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 and 3. The call: you on the left, the coach on the right -->
+  <section class="screen call" id="s-call" hidden>
+    <div class="call-body">
+      <div class="stage" id="stage">
+        <div class="deck" id="deck" hidden>
+          <div class="slide-wrap"><canvas id="slide-canvas" role="img" aria-label="Slide"></canvas></div>
+          <div class="deck-bar">
+            <button class="icon-btn" id="slide-prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <span id="slide-n" aria-live="polite">1 / 1</span>
+            <button class="icon-btn" id="slide-next" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="tiles">
+          <div class="tile" id="tile-me" data-speaking="false">
+            <video id="cam" autoplay playsinline muted></video>
+            <div class="avatar" id="me-avatar" aria-hidden="true">You</div>
+            <span class="name"><svg class="muted-ic" id="me-muted" aria-hidden="true" hidden><use href="#i-mic-off"/></svg>You</span>
+            <span class="bars" id="me-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="tile coach" id="tile-coach" data-speaking="false">
+            <canvas id="coach-canvas" aria-hidden="true"></canvas>
+            <span class="name">Coach <span class="ai">AI</span></span>
+            <span class="status" id="coach-status" aria-live="polite"></span>
+            <span class="bars" id="coach-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="captions" id="captions" aria-live="polite" hidden><b id="cap-who"></b><span id="cap-text" data-content></span></div>
+      </div>
+
+      <aside class="panel" id="panel" aria-labelledby="panel-title" hidden>
+        <div class="row"><h2 class="grow" id="panel-title">Your take</h2><button class="icon-btn" id="panel-close" type="button" aria-label="Close panel"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div class="stack-24" id="take">
+          <ol class="progress" id="take-progress"></ol>
+          <dl class="stats" id="take-stats"></dl>
+          <div class="stack-8" id="take-text-wrap" hidden>
+            <div class="row"><h2 class="grow">Transcript</h2><button class="btn ghost small" id="take-play" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button></div>
+            <div class="transcript" id="take-text" data-content></div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" id="retake" type="button">Retake</button>
+            <span class="hint" id="qa-hint"></span>
+          </div>
+        </div>
+        <div class="stack-12" id="call-review" hidden>
+          <ol class="progress" id="call-progress"></ol>
+        </div>
+        <div class="stack-12" id="qa-log" hidden>
+          <ol class="turns" id="turns"></ol>
+          <p class="empty" id="turns-empty">Answers appear here</p>
+        </div>
+        <details class="cues" id="cues">
+          <summary>Key points</summary>
+          <ol class="keypoints small" id="cue-points"></ol>
+        </details>
+      </aside>
+    </div>
+
+    <div class="controls">
+      <div class="side left"><span class="clock" id="clock">0:00</span><span class="target" id="call-target"></span></div>
+      <div class="center">
+        <button class="round" id="btn-mic" type="button" aria-pressed="false" aria-label="Mute microphone"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <button class="round" id="btn-cam" type="button" aria-pressed="false" aria-label="Turn camera off"><svg aria-hidden="true"><use href="#i-cam"/></svg></button>
+        <button class="pill" id="btn-main" type="button">Start presenting</button>
+        <button class="round" id="btn-replay" type="button" aria-label="Replay the question" hidden><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+        <button class="round" id="btn-skip" type="button" aria-label="Skip this question" hidden><svg aria-hidden="true"><use href="#i-skip"/></svg></button>
+        <button class="round on" id="btn-slides" type="button" aria-pressed="true" aria-label="Hide the slides" hidden><svg aria-hidden="true"><use href="#i-present"/></svg></button>
+        <button class="round" id="btn-cc" type="button" aria-pressed="true" aria-label="Captions"><svg aria-hidden="true"><use href="#i-cc"/></svg></button>
+        <button class="round leave" id="btn-leave" type="button" aria-label="Leave the call"><svg aria-hidden="true"><use href="#i-leave"/></svg></button>
+      </div>
+      <div class="side right"><button class="round" id="btn-panel" type="button" aria-pressed="false" aria-label="Show the side panel"><svg aria-hidden="true"><use href="#i-notes"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- 4a. Debrief: the coach says the short version face to face, then shares the feedback as slides -->
+  <section class="screen debrief" id="s-debrief" hidden>
+    <div class="db-body" id="db-body" data-phase="talk">
+      <div class="db-deck" id="db-deck">
+        <div class="fs-frame" id="fs-frame"><div class="fs" id="fs" aria-live="polite"></div></div>
+      </div>
+      <div class="db-side">
+        <div class="tile coach" id="db-coach" data-speaking="false">
+          <canvas aria-hidden="true"></canvas>
+          <span class="name">Coach <span class="ai">AI</span></span>
+          <span class="status" id="db-status" aria-live="polite"></span>
+          <span class="bars" id="db-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="captions" id="db-cap" aria-live="polite" hidden><span id="db-cap-text" data-content></span></div>
+        <ol class="outline" id="outline" aria-label="Slides"></ol>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="side left"><span class="clock" id="fs-n"></span><span class="target" id="fs-title"></span></div>
+      <div class="center">
+        <button class="round" id="db-replay" type="button" aria-label="Hear the summary again"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+        <button class="round" id="fs-prev" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="pill" id="db-main" type="button">See the slides</button>
+        <button class="round" id="fs-next" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
+      <div class="side right"><button class="btn ghost" id="db-report" type="button"><svg aria-hidden="true"><use href="#i-report"/></svg>Full report</button></div>
+    </div>
+  </section>
+
+  <!-- 4. Feedback: the talk and the Q&A on two tabs -->
+  <section class="screen" id="s-feedback" hidden>
+    <div class="column stack-32">
+      <ol class="progress" id="review-progress"></ol>
+      <div class="stack-32" id="review" hidden>
+        <div class="print-head" aria-hidden="true"><span id="print-title"></span><span id="print-meta"></span></div>
+        <div class="hero">
+          <div class="score"><span id="overall">0</span><span class="of">/100</span></div>
+          <div class="stack-8 grow">
+            <span class="eyebrow" id="delta"></span>
+            <p class="headline" id="headline" data-content></p>
+            <svg class="spark" id="spark" viewBox="0 0 160 32" aria-hidden="true" hidden></svg>
+          </div>
+          <button class="btn secondary small" id="play-summary" type="button" hidden><svg aria-hidden="true"><use href="#i-play"/></svg>Coach summary</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Report" id="tabs">
+          <button type="button" role="tab" id="tab-talk-btn" aria-controls="tab-talk" aria-selected="true">Talk<span class="tab-score" id="talk-score"></span></button>
+          <button type="button" role="tab" id="tab-qa-btn" aria-controls="tab-qa" aria-selected="false">Q&amp;A<span class="tab-score" id="qa-score"></span></button>
+        </div>
+
+        <div class="stack-32 tabpanel" id="tab-talk" role="tabpanel" aria-labelledby="tab-talk-btn">
+          <h2 class="print-only">Talk</h2>
+          <div class="stack-12">
+            <h2>Scores</h2>
+            <ul class="criteria" id="criteria"></ul>
+          </div>
+          <div class="stack-12">
+            <h2>Improve the talk</h2>
+            <ol class="improve" id="improve"></ol>
+          </div>
+          <div class="stack-12">
+            <h2>Key points</h2>
+            <ul class="coverage" id="coverage"></ul>
+          </div>
+          <div class="stack-12" id="issues-wrap" hidden>
+            <h2>Accuracy</h2>
+            <ul class="issues" id="issues"></ul>
+          </div>
+          <div class="stack-12" id="slides-wrap" hidden>
+            <h2>Time per slide</h2>
+            <ul class="slidebars" id="slidebars"></ul>
+          </div>
+          <div class="stack-12">
+            <h2>Delivery</h2>
+            <div class="delivery" id="delivery-talk"></div>
+          </div>
+          <details class="fold" id="transcript-fold">
+            <summary>Transcript</summary>
+            <div class="transcript" id="review-transcript" data-content></div>
+          </details>
+        </div>
+
+        <div class="stack-32 tabpanel" id="tab-qa" role="tabpanel" aria-labelledby="tab-qa-btn" hidden>
+          <h2 class="print-only">Q&amp;A</h2>
+          <div class="stack-12">
+            <h2>Scores</h2>
+            <ul class="criteria" id="qa-criteria"></ul>
+          </div>
+          <div class="stack-12">
+            <h2>Improve your answers</h2>
+            <ol class="improve" id="qa-improve"></ol>
+          </div>
+          <div class="stack-12">
+            <h2>Question by question</h2>
+            <div class="qcards" id="qcards"></div>
+          </div>
+          <div class="stack-12">
+            <h2>Delivery</h2>
+            <div class="delivery" id="delivery-qa"></div>
+          </div>
+        </div>
+
+        <div class="actions no-print">
+          <button class="btn primary" id="again" type="button">Practise again</button>
+          <button class="btn secondary" id="save-pdf" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg>Save PDF</button>
+          <button class="btn secondary" id="new-topic" type="button">New topic</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-panel">
+    <div class="row"><h2 class="grow" id="drawer-title">History</h2><button class="icon-btn" id="drawer-close" type="button" aria-label="Close history"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <ul class="history" id="history"></ul>
+    <p class="empty" id="history-empty" hidden>No sessions yet</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <img class="badge" src="assets/built-with-qvac-dark-mode-landscape-transparent.svg" alt="Built with QVAC" width="140">
+  <ul class="models" id="models"></ul>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></symbol>
+  <symbol id="i-cam-off" viewBox="0 0 24 24"><path d="M21 6.5l-4 4V7c0-.55-.45-1-1-1H9.82L21 17.18V6.5zM3.27 2L2 3.27 4.73 6H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.21 0 .39-.08.54-.18L19.73 21 21 19.73 3.27 2z"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><path d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1z"/></symbol>
+  <symbol id="i-leave" viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+  <symbol id="i-attach" viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-present" viewBox="0 0 24 24"><path d="M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h6v2H8v2h8v-2h-2v-2h6c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-wrong" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></symbol>
+  <symbol id="i-better" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-covered" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-partial" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></symbol>
+</svg>
+<script src="app.js" type="module"></script>
+</body>
+</html>
