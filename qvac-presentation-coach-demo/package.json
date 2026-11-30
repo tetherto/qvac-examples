@@ -1,0 +1,23 @@
+{
+  "name": "qvac-presentation-coach-demo",
+  "productName": "QVAC Presentation Coach Demo",
+  "version": "1.0.0",
+  "description": "Rehearse a talk in a video-call page with an AI coach that runs on your own machine: it studies your topic, listens to your talk, asks spoken questions and follows up, then gives you its feedback face to face and on slides. TranscribePsy, Qwen3.5, Supertonic and EmbeddingGemma through the QVAC SDK. No cloud, no API keys.",
+  "type": "module",
+  "author": "QVAC by Tether",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test scripts/unit.test.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@qvac/sdk": "^0.23.0",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^4.10.38"
+  }
+}
