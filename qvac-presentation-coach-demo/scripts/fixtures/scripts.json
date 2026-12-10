@@ -1,0 +1,215 @@
+{
+  "en": {
+    "voice": "Samantha",
+    "topic": "How heat pumps heat a home",
+    "material": "heat-pumps.md",
+    "targetSec": 120,
+    "presentation": "Good morning everyone. Today I want to explain how a heat pump heats a home, and why it is so efficient. [[slnc 600]] First, the basic idea. A heat pump does not burn any fuel. Basically, it moves heat that already exists, from the outdoor air into your house, just like a fridge moves heat out of its food compartment. [[slnc 600]] Second, how it works. A refrigerant goes around a loop. In the outdoor unit, the evaporator absorbs heat from the air and the refrigerant turns into a gas. The compressor squeezes that gas [[slnc 1800]] so it gets much hotter. Then, inside, the condenser releases the heat into the radiators, and the expansion valve makes the refrigerant cold again. [[slnc 2600]] You know, the third point is efficiency, and it is the most important one. A heat pump has a coefficient of performance of about three to four. That means one kilowatt hour of electricity gives you three to four kilowatt hours of heat. An electric heater only gives you one. [[slnc 600]] So, to sum up, a heat pump moves heat instead of making it, and that is why it uses about a third of the electricity. Thank you.",
+    "answers": [
+      {
+        "keys": [
+          "cop",
+          "coefficient",
+          "efficien",
+          "performance",
+          "electric",
+          "third",
+          "kilowatt"
+        ],
+        "text": "The coefficient of performance is the heat delivered divided by the electricity used. With a COP of three, one kilowatt hour of electricity gives three kilowatt hours of heat, so it uses about a third of the electricity of a resistance heater."
+      },
+      {
+        "keys": [
+          "cold",
+          "freez",
+          "winter",
+          "backup",
+          "temperature",
+          "degrees",
+          "climate",
+          "frost"
+        ],
+        "text": "When it gets colder outside there is less heat to collect and the compressor works harder, so the COP drops. Modern cold climate models still work down to about minus twenty degrees, and some homes keep a backup heater for the coldest days."
+      },
+      {
+        "keys": [
+          "insulat",
+          "radiator",
+          "underfloor",
+          "emitter",
+          "house",
+          "home",
+          "install",
+          "size",
+          "sized"
+        ],
+        "text": "Insulation matters a lot. In a well insulated home with large radiators or underfloor heating, the heat pump only has to heat water to a moderate temperature, which is where it is most efficient. A badly sized system wastes energy."
+      },
+      {
+        "keys": [
+          "cost",
+          "price",
+          "pay",
+          "money",
+          "expens",
+          "grant",
+          "saving",
+          "invest",
+          "boiler",
+          "year"
+        ],
+        "text": "The upfront cost is higher than a gas boiler, but the running costs are often lower, and many countries offer grants that cover part of the installation. How fast it pays back depends on energy prices and on the grant."
+      },
+      {
+        "keys": [
+          "ground",
+          "geotherm",
+          "pipe",
+          "buried",
+          "source",
+          "air-source",
+          "stable"
+        ],
+        "text": "A ground source heat pump takes heat from pipes buried in the ground. The ground stays at a fairly constant temperature all year, so it is often more efficient than an air source unit, but it costs more to install."
+      },
+      {
+        "keys": [
+          "cool",
+          "summer",
+          "air condition",
+          "reverse",
+          "revers"
+        ],
+        "text": "Yes, most air source heat pumps can run the cycle in reverse. In summer the same machine pulls heat out of the house and releases it outside, so it works as an air conditioner."
+      },
+      {
+        "keys": [
+          "water",
+          "shower",
+          "tank",
+          "cylinder",
+          "domestic"
+        ],
+        "text": "Many heat pumps can also heat a hot water cylinder for showers. They are most efficient at moderate temperatures, so the tank is heated a bit more slowly than with a gas boiler."
+      },
+      {
+        "keys": [
+          "refrigerant",
+          "compressor",
+          "evaporat",
+          "condens",
+          "valve",
+          "cycle",
+          "gas",
+          "liquid",
+          "work"
+        ],
+        "text": "The refrigerant absorbs heat outside in the evaporator and becomes a gas. The compressor raises its temperature, the condenser releases that heat inside, and the expansion valve cools the refrigerant again so the loop can repeat."
+      }
+    ],
+    "vague": "Well, it depends, there are a lot of factors, it is a bit complicated to say in general."
+  },
+  "fr": {
+    "voice": "Eddy (French (France))",
+    "topic": "Comment fonctionne le GPS",
+    "material": "gps.md",
+    "targetSec": 120,
+    "presentation": "Bonjour à tous. Aujourd'hui je vais vous expliquer comment fonctionne le GPS. [[slnc 600]] D'abord, les satellites. Le GPS repose sur une trentaine de satellites, à environ vingt mille kilomètres d'altitude. Il en faut au moins vingt-quatre en service pour couvrir toute la planète. [[slnc 600]] Ensuite, le principe. En fait, chaque satellite envoie un signal qui contient l'heure d'émission. Votre téléphone compare cette heure avec l'heure de réception, et comme le signal voyage à la vitesse de la lumière, il en déduit la distance. [[slnc 2600]] Du coup, avec trois satellites, on peut calculer sa position, c'est la trilatération. En pratique il en faut quatre, parce que l'horloge du téléphone n'est pas assez précise. [[slnc 600]] Pour conclure, le GPS, c'est surtout une affaire de temps très précis. Merci.",
+    "answers": [
+      {
+        "keys": [
+          "quatri",
+          "horloge",
+          "erreur",
+          "décalage",
+          "trois",
+          "4",
+          "quatre"
+        ],
+        "text": "Le quatrième satellite sert à corriger l'erreur d'horloge du téléphone. Avec quatre mesures, on calcule à la fois la position en trois dimensions et le décalage de l'horloge du récepteur."
+      },
+      {
+        "keys": [
+          "atomique",
+          "précis",
+          "millionième",
+          "seconde",
+          "mètre",
+          "stable"
+        ],
+        "text": "Les satellites embarquent des horloges atomiques, parce qu'une erreur d'un millionième de seconde donne environ trois cents mètres d'erreur sur la position."
+      },
+      {
+        "keys": [
+          "relativ",
+          "einstein",
+          "microseconde",
+          "dériv",
+          "corrig",
+          "avance"
+        ],
+        "text": "À cause de la relativité, les horloges des satellites avancent d'environ trente-huit microsecondes par jour. Sans correction, la position dériverait de plus de dix kilomètres par jour, donc le système les corrige en permanence."
+      },
+      {
+        "keys": [
+          "ville",
+          "immeuble",
+          "rebond",
+          "galileo",
+          "europ",
+          "dégrad",
+          "bâtiment",
+          "urbain"
+        ],
+        "text": "En ville, les signaux rebondissent sur les immeubles, donc la précision se dégrade. Les téléphones combinent le GPS avec Galileo, le système européen, pour améliorer le résultat."
+      },
+      {
+        "keys": [
+          "satellites",
+          "constellation",
+          "altitude",
+          "combien",
+          "nombre",
+          "orbite",
+          "trente",
+          "vingt"
+        ],
+        "text": "Il y a une trentaine de satellites à environ vingt mille kilomètres d'altitude. Il en faut au moins vingt-quatre en service pour qu'un récepteur en voie toujours assez, partout sur la planète."
+      },
+      {
+        "keys": [
+          "distance",
+          "lumière",
+          "vitesse",
+          "signal",
+          "temps",
+          "calcul",
+          "mesur"
+        ],
+        "text": "Le téléphone compare l'heure d'émission contenue dans le signal avec l'heure de réception. Comme le signal voyage à la vitesse de la lumière, ce délai donne directement la distance au satellite."
+      },
+      {
+        "keys": [
+          "précision",
+          "cinq",
+          "dégagé",
+          "exact",
+          "fiable"
+        ],
+        "text": "En terrain dégagé, un téléphone obtient en général une précision d'environ cinq mètres. Ça suffit pour la navigation, mais pas pour savoir sur quelle voie on roule."
+      },
+      {
+        "keys": [
+          "intérieur",
+          "tunnel",
+          "bâtiment",
+          "maison",
+          "dedans",
+          "couvert"
+        ],
+        "text": "À l'intérieur d'un bâtiment, le signal des satellites passe mal, donc le téléphone s'appuie plutôt sur le wifi et les antennes mobiles pour se localiser."
+      }
+    ],
+    "vague": "Bah, c'est compliqué, ça dépend de beaucoup de choses, je ne saurais pas trop dire."
+  }
+}
