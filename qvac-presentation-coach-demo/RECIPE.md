@@ -35,16 +35,18 @@ Each model does one job it is good at, and code checks every output that could m
 
 ## Recommended hardware
 
-- Measured on a MacBook Pro M5 Max with 36 GB: about 9.5 GB of memory at peak with Qwen3.5 9B; Qwen3.5 4B below 24 GB of memory. About 6.2 GB of models on disk.
-- Timings on that machine: a 67 s take transcribed in about 0.3 s and cleaned up in about 1.3 s more, the next question about 3 s after an answer, the whole review 30 to 40 s.
+- Measured on a MacBook Pro M5 Max with 36 GB: about 9.5 GB of memory at peak with Qwen3.5 9B; Qwen3.5 4B below 24 GB of memory. About 6.6 GB of models on disk.
+- Timings on that machine: a 67 s take transcribed in about 0.4 s and cleaned up in about 1.3 s more, the next question about 3 s after an answer, the whole review about 45 s.
 
 ## SDK API the agent needs to know (pin this exactly)
 
 ```js
 import * as sdk from '@qvac/sdk'
 
-// Speech recognition: TranscribePsy, 16 kHz mono 16-bit WAV bytes in, text out.
-const ears = await sdk.loadModel({ modelSrc: sdk.PARAKEET_TRANSCRIBEPSY_250M_Q8_0, modelType: 'parakeet-transcription', modelConfig: { useGPU: true } })
+// Speech recognition: TranscribePsy2-0.6B, 16 kHz mono 16-bit WAV bytes in, text out. Not in the SDK catalog
+// yet, so the SDK downloads its 8-bit GGUF by URL, pinned to one Hugging Face commit.
+const EARS_SRC = 'https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs/resolve/73eabe20227ab95d3bc4610331e62758df8614a0/transcribepsy2-0.6b-q8_0.gguf'
+const ears = await sdk.loadModel({ modelSrc: EARS_SRC, modelType: 'parakeet-transcription', modelConfig: { useGPU: true } })
 await sdk.transcribe({ modelId: ears, audioChunk: wavOfOneSecondOfSilence })   // the first call is slow: pay it at load
 const text = await sdk.transcribe({ modelId: ears, audioChunk: wavBytes })
 
@@ -136,4 +138,4 @@ npm test                 # unit tests, no model needed
 
 - The microphone never starts: allow it for 127.0.0.1 in the browser, and make sure no other app holds it.
 - An answer ends too early: raise the quiet time (2.4 s) or the minimum speech (0.8 s).
-- Models stay "loading" on first start: they are downloading (about 6.2 GB); the terminal shows the progress of the SDK.
+- Models stay "loading" on first start: they are downloading (about 6.6 GB); the terminal shows the progress of the SDK.
