@@ -1,4 +1,4 @@
-// The four models, all from the SDK catalog, downloaded once into the SDK's cache (~/.qvac/models). Each model answers
+// The four models, downloaded once into the SDK's cache (~/.qvac/models): three from the SDK catalog, the ears by URL. Each model answers
 // one request at a time, so every call goes through that model's own queue; different models work at
 // the same time (the page can hear the next answer while the coach is still writing a note).
 import os from 'node:os'
@@ -15,7 +15,10 @@ export const BRAINS = {
 }
 export const RAM_GB = os.totalmem() / 2 ** 30
 const DEFAULT_BRAIN = BRAINS[process.env.COACH_MODEL] ? process.env.COACH_MODEL : (RAM_GB >= 23 ? '9b' : '4b')
-export const LABELS = { ears: 'TranscribePsy', brain: BRAINS[DEFAULT_BRAIN].label, voice: 'Supertonic 3', index: 'EmbeddingGemma' }
+// The ears: TranscribePsy2-0.6B (25 European languages), 8-bit GGUF from Hugging Face, pinned to one
+// commit. It is not in the SDK catalog yet, so the SDK downloads it by URL (715 MB, cached like the rest).
+export const EARS_SRC = 'https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs/resolve/73eabe20227ab95d3bc4610331e62758df8614a0/transcribepsy2-0.6b-q8_0.gguf'
+export const LABELS = { ears: 'TranscribePsy2', brain: BRAINS[DEFAULT_BRAIN].label, voice: 'Supertonic 3', index: 'EmbeddingGemma' }
 // The coach's voice follows its face: a woman's voice for the woman, a man's for the man.
 // COACH_VOICE forces one Supertonic preset for every face.
 export const VOICES = { f: 'F1', m: 'M1', dots: 'F1' }
@@ -57,7 +60,7 @@ export function createModels () {
     if (!loaded.ears) {
       loaded.ears = (async () => {
         status.ears = 'loading'
-        const id = await sdk.loadModel({ modelSrc: sdk.PARAKEET_TRANSCRIBEPSY_250M_Q8_0, modelType: 'parakeet-transcription', modelConfig: { useGPU: true } })
+        const id = await sdk.loadModel({ modelSrc: EARS_SRC, modelType: 'parakeet-transcription', modelConfig: { useGPU: true } })
         await sdk.transcribe({ modelId: id, audioChunk: encodeWav(new Float32Array(16000)) }) // the first call is slow: pay it on silence
         status.ears = 'ready'
         return id

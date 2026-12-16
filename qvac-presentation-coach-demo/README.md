@@ -8,7 +8,7 @@
 
 Rehearse a talk with an AI coach in a page that looks like a video call, on your own machine. The coach studies your topic, listens while you present with your slides, asks you spoken questions and follows up when an answer misses a point. At the end it gives you the short version face to face, then walks you through your scores on a few slides.
 
-Four models run through **`@qvac/sdk`**: **TranscribePsy** hears you, **Qwen3.5** reads and coaches, **Supertonic 3** gives the coach its voice and **EmbeddingGemma** indexes what the coach studies. No cloud, no API keys. Web research, when you leave it on, reads Wikipedia.
+Four models run through **`@qvac/sdk`**: **TranscribePsy2** hears you, **Qwen3.5** reads and coaches, **Supertonic 3** gives the coach its voice and **EmbeddingGemma** indexes what the coach studies. No cloud, no API keys. Web research, when you leave it on, reads Wikipedia.
 
 ## What you get
 
@@ -22,7 +22,7 @@ Four models run through **`@qvac/sdk`**: **TranscribePsy** hears you, **Qwen3.5*
 ## How it works
 
 1. **Study.** Your files are sent to the server on your machine, read and split into passages; EmbeddingGemma embeds them. With web research on, Qwen3.5 writes search queries suited to the audience (basics and examples for novices, how it works for an intermediate audience, data and limits for experts), the app searches Wikipedia through its API and keeps the articles that are really about your topic. Qwen3.5 then writes the brief from the passages that match each angle.
-2. **Present.** The microphone records 16 kHz audio in the page. When you stop, the take is cut at pauses and each piece is transcribed by TranscribePsy. The clean-up corrects only words the speech model clearly mis-heard (your material's own terms are restored first), adds punctuation, and decides at each cut whether the sentence goes on; your words are never rewritten.
+2. **Present.** The microphone records 16 kHz audio in the page. When you stop, the take is cut at pauses and each piece is transcribed by TranscribePsy2. The clean-up corrects only words the speech model clearly mis-heard (your material's own terms are restored first), adds punctuation, and decides at each cut whether the sentence goes on; your words are never rewritten.
 3. **Measure in code.** Pace, filler words, pauses, length and time per slide are measured from the audio and the transcript, never estimated by a model.
 4. **Questions and answers.** Qwen3.5 writes questions about what you said and what the sources state, each with a sourced expected answer. Your answer is transcribed and judged against the sources; a point counts as backed by a source only when their EmbeddingGemma cosine similarity is 0.63 or more. Notes on each answer are written in the background while the next question is asked, and they are cancelled and run again later if live work needs the model.
 5. **Feedback.** Scores combine the model's grades with the measures. Supertonic 3 reads the spoken summary, and the coach's face is driven by the speech in that audio, so it talks only while the voice does.
@@ -35,7 +35,7 @@ A rehearsal is the part of a talk you do not want to share: an unreleased produc
 
 - Tested on a MacBook Pro M5 Max with 36 GB of memory, in Chrome. The QVAC SDK also runs on Windows and Linux, but this demo was only tried on macOS.
 - Memory: about 9.5 GB at peak with Qwen3.5 9B (measured on a full session). On a machine with less than 24 GB of memory the coach uses Qwen3.5 4B instead. 16 GB is the recommended minimum.
-- Disk: about 6.2 GB of models, downloaded once by the SDK into `~/.qvac/models`: Qwen3.5 9B (5.5 GB, or 2.6 GB for the 4B), TranscribePsy (291 MB), EmbeddingGemma (313 MB) and Supertonic 3 (121 MB).
+- Disk: about 6.6 GB of models, downloaded once by the SDK into `~/.qvac/models`: Qwen3.5 9B (5.5 GB, or 2.6 GB for the 4B), TranscribePsy2 (715 MB), EmbeddingGemma (313 MB) and Supertonic 3 (121 MB).
 - Measured on that Mac: the study with web research takes about 14 s, a one-minute take is transcribed and cleaned in about 1.6 s, the first questions are ready about 5 s after you stop, the next question about 3 s after an answer, and the feedback 30 to 40 s after the last answer.
 - A microphone. A camera is optional.
 
@@ -52,7 +52,7 @@ npm install
 npm start                   # http://127.0.0.1:3118
 ```
 
-The first start downloads the four models (about 6.2 GB); the page shows each one as it becomes ready. Open the address in Chrome and allow the microphone and, if you want, the camera.
+The first start downloads the four models (about 6.6 GB); the page shows each one as it becomes ready. Open the address in Chrome and allow the microphone and, if you want, the camera.
 
 Options, as environment variables:
 
@@ -95,7 +95,7 @@ qvac-presentation-coach-demo/
 
 - **Code:** Apache 2.0 ([LICENSE](./LICENSE)).
 - **Models** (downloaded by the SDK on first use, not in this repository), each under its own licence. See [CREDITS.md](./CREDITS.md):
-  - TranscribePsy, by Tether Data, Apache 2.0, released for research and educational purposes.
+  - TranscribePsy2, by Tether Data, Apache 2.0; a version of NVIDIA's Parakeet-TDT-0.6B-v3 (CC BY 4.0).
   - Qwen3.5, by the Qwen team, Apache 2.0.
   - EmbeddingGemma, by Google DeepMind, under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy).
   - Supertonic 3, by Supertone Inc., weights under the OpenRAIL-M licence, which carries use restrictions.
