@@ -36,7 +36,7 @@ Each model does one job it is good at, and code checks every output that could m
 ## Recommended hardware
 
 - Measured on a MacBook Pro M5 Max with 36 GB: about 9.5 GB of memory at peak with Qwen3.5 9B; Qwen3.5 4B below 24 GB of memory. About 6.6 GB of models on disk.
-- Timings on that machine: a 67 s take transcribed in about 0.4 s and cleaned up in about 1.3 s more, the next question about 3 s after an answer, the whole review 30 to 40 s.
+- Timings on that machine: a 67 s take transcribed in about 0.4 s and cleaned up in about 1.3 s more, the next question about 3 s after an answer, the whole review about 45 s.
 
 ## SDK API the agent needs to know (pin this exactly)
 

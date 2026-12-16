@@ -36,7 +36,7 @@ A rehearsal is the part of a talk you do not want to share: an unreleased produc
 - Tested on a MacBook Pro M5 Max with 36 GB of memory, in Chrome. The QVAC SDK also runs on Windows and Linux, but this demo was only tried on macOS.
 - Memory: about 9.5 GB at peak with Qwen3.5 9B (measured on a full session). On a machine with less than 24 GB of memory the coach uses Qwen3.5 4B instead. 16 GB is the recommended minimum.
 - Disk: about 6.6 GB of models, downloaded once by the SDK into `~/.qvac/models`: Qwen3.5 9B (5.5 GB, or 2.6 GB for the 4B), TranscribePsy2 (715 MB), EmbeddingGemma (313 MB) and Supertonic 3 (121 MB).
-- Measured on that Mac: the study with web research takes about 14 s, a one-minute take is transcribed and cleaned in about 1.6 s, the first questions are ready about 5 s after you stop, the next question about 3 s after an answer, and the feedback 30 to 40 s after the last answer.
+- Measured on that Mac: the study with web research takes about 14 s, a one-minute take is transcribed and cleaned in about 1.6 s, the first questions are ready about 5 s after you stop, the next question about 3 s after an answer, and the feedback about 45 s after the last answer.
 - A microphone. A camera is optional.
 
 ## Requirements
